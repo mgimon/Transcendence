@@ -1,4 +1,4 @@
-FROM alpine:3.22.3
+FROM alpine:3.25.1
 
 RUN apk add --no-cache openssl
 
