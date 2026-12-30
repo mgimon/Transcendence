@@ -1,5 +1,5 @@
 # 1. Build stage
-FROM node:20.19.6-alpine AS build
+FROM node:26.15.1-alpine AS build
 # lo que va detras de 'AS' es el nombre de esa stage del Dockerfile
 
 WORKDIR /app
