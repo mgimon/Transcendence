@@ -1,0 +1,49 @@
+name: CI
+on: pull_request
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { context: cert_generator, dockerfile: Dockerfile }
+          - { context: containers/api_gateway, dockerfile: Dockerfile.dev }
+          - { context: containers/api_gateway, dockerfile: Dockerfile.prod }
+          - { context: containers/auth, dockerfile: Dockerfile.dev }
+          - { context: containers/auth, dockerfile: Dockerfile.prod }
+          - { context: containers/nginx_front, dockerfile: Dockerfile.dev }
+          - { context: containers/nginx_front, dockerfile: Dockerfile.prod }
+          - { context: containers/user/user-db, dockerfile: Dockerfile }
+          - { context: containers/user/user-service, dockerfile: Dockerfile.dev }
+          - { context: containers/user/user-service, dockerfile: Dockerfile.prod }
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --file "srcs/$CONTEXT/$DOCKERFILE" "srcs/$CONTEXT"
+        env:
+          CONTEXT: ${{ matrix.context }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+
+  automerge:
+    needs: build
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+      - if: contains(fromJSON('["version-update:semver-minor","version-update:semver-patch"]'), steps.meta.outputs.update-type)
+        run: gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
