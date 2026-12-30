@@ -15,7 +15,7 @@ RUN npm run build
 # creates /app/dist + vite converts .jsx to .html, .css & .js
 
 # 2. Serve stage: en esta stage NO existe node
-FROM nginx:1.28-alpine-slim
+FROM nginx:1.31-alpine-slim
 
 COPY --from=build /app/dist /usr/share/nginx/html
 # copiamos los archivos que se han construido en la primera etapa en la carpeta de la que nginx saca los recursos html, etc
