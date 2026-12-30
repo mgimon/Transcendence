@@ -13,7 +13,7 @@
     "fastify": "5.12.10",
     "jsonwebtoken": "9.0.3",
     "@fastify/reply-from": "12.9.2",
-    "@fastify/rate-limit": "10"
+    "@fastify/rate-limit": "11"
   },
   "devDependencies": {
     "nodemon": "3.1.14"
