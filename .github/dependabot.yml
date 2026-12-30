@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/srcs/containers/api_gateway"
+      - "/srcs/containers/auth"
+      - "/srcs/containers/user/user-service"
+      - "/srcs/containers/nginx_front/front-end"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/srcs/cert_generator"
+      - "/srcs/containers/api_gateway"
+      - "/srcs/containers/auth"
+      - "/srcs/containers/nginx_front"
+      - "/srcs/containers/user/user-db"
+      - "/srcs/containers/user/user-service"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      docker-minor-patch:
+        update-types: ["minor", "patch"]
