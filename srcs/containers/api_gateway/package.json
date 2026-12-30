@@ -6,7 +6,7 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "@fastify/cors": "10",
+    "@fastify/cors": "11",
     "@fastify/http-proxy": "^11.7.2",
     "@fastify/swagger": "8.0.0",
     "@fastify/swagger-ui": "5.2.1",
